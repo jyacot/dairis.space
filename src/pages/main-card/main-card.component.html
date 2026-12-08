@@ -1,53 +1,81 @@
-<div class="container">
-  <main class="card">
+<div class="wrap">
+  <nav class="nav">
+    <b>{{ 'MAIN_NAME' | translate }}</b>
+    <div>
+      <a href="#servicios">{{ 'NAV_SERVICES' | translate }}</a>
+      <a href="#organizaciones">{{ 'NAV_ORGS' | translate }}</a>
+      <a href="#proceso">{{ 'NAV_PROCESS' | translate }}</a>
+      <a href="#contacto">{{ 'NAV_CONTACT' | translate }}</a>
+    </div>
+  </nav>
 
-    <div class="header">
-      <div class="images">
-        <div class="photo"></div>
+  <header class="hero">
+    <div>
+      <div class="eyebrow">{{ 'HERO_EYEBROW' | translate }}</div>
+      <h1>{{ 'HERO_TITLE_A' | translate }} <em>{{ 'HERO_TITLE_EM' | translate }}</em> {{ 'HERO_TITLE_B' | translate }}</h1>
+      <p>{{ 'HERO_TEXT' | translate }}</p>
+      <a class="btn" [href]="whatsapp('WA_MSG_PERSONAL' | translate)" target="_blank" rel="noopener">{{ 'HERO_CTA' | translate }}</a>
+      <a class="ghost" href="#servicios">{{ 'HERO_SECONDARY' | translate }}</a>
+    </div>
+    <div class="photo" role="img" [attr.aria-label]="'PHOTO_ALT' | translate"></div>
+  </header>
+
+  <section id="servicios">
+    <h2>{{ 'SERVICES_TITLE' | translate }}</h2>
+    <p class="lead">{{ 'SERVICES_LEAD' | translate }}</p>
+    <div class="cards">
+      <article class="card main"><i></i><h3>{{ 'SERVICE_FAMILY_TITLE' | translate }}</h3><p>{{ 'SERVICE_FAMILY_TEXT' | translate }}</p></article>
+      <article class="card"><i></i><h3>{{ 'SERVICE_COACH_TITLE' | translate }}</h3><p>{{ 'SERVICE_COACH_TEXT' | translate }}</p></article>
+      <article class="card"><i></i><h3>{{ 'SERVICE_GESTALT_TITLE' | translate }}</h3><p>{{ 'SERVICE_GESTALT_TEXT' | translate }}</p></article>
+    </div>
+    <article class="org" id="organizaciones">
+      <div>
+        <small>{{ 'ORG_EYEBROW' | translate }}</small>
+        <h3>{{ 'ORG_TITLE' | translate }}</h3>
+        <p>{{ 'ORG_TEXT' | translate }}</p>
+        <ul>
+          <li>{{ 'ORG_T1' | translate }}</li>
+          <li>{{ 'ORG_T2' | translate }}</li>
+          <li>{{ 'ORG_T3' | translate }}</li>
+          <li>{{ 'ORG_T4' | translate }}</li>
+          <li>{{ 'ORG_T5' | translate }}</li>
+          <li>{{ 'ORG_T6' | translate }}</li>
+        </ul>
       </div>
+      <a class="btn" [href]="whatsapp('WA_MSG_ORG' | translate)" target="_blank" rel="noopener">{{ 'ORG_CTA' | translate }}</a>
+    </article>
+  </section>
+
+  <section class="quote">
+    <p>“{{ 'SATIR_QUOTE' | translate }}”</p>
+    <span>{{ 'MAIN_NAME' | translate }}</span>
+  </section>
+
+  <section id="proceso">
+    <h2>{{ 'PROCESS_TITLE' | translate }}</h2>
+    <p class="lead">{{ 'PROCESS_LEAD' | translate }}</p>
+    <div class="steps">
+      <div><h3>{{ 'STEP1_TITLE' | translate }}</h3><p>{{ 'STEP1_TEXT' | translate }}</p></div>
+      <div><h3>{{ 'STEP2_TITLE' | translate }}</h3><p>{{ 'STEP2_TEXT' | translate }}</p></div>
+      <div><h3>{{ 'STEP3_TITLE' | translate }}</h3><p>{{ 'STEP3_TEXT' | translate }}</p></div>
     </div>
+  </section>
 
-    <div class="body">
-      <h1 class="name">{{'MAIN_NAME' | translate}}</h1>
-      <p class="roles">
-        {{'FAMILY_THERAPIST' | translate}} · {{'LIFE_COACH' | translate}} · {{'GESTALT' | translate}}
-      </p>
-      <p class="subtitle">{{'SOCIAL_WORKER' | translate}} · {{'UCV' | translate}}</p>
-
-      <blockquote class="satir-quote">
-        {{'SATIR_QUOTE' | translate}}
-      </blockquote>
-
-      <div class="skills">
-        <span>{{'FAMILY_THERAPY' | translate}}</span>
-        <span>{{'COUPLE_THERAPY' | translate}}</span>
-        <span>{{'LIFE_COACH_SKILL' | translate}}</span>
-        <span>{{'GESTALT_SKILL' | translate}}</span>
-      </div>
+  <section id="contacto" class="contact">
+    <div class="cta">
+      <h2>{{ 'CTA_TITLE' | translate }}</h2>
+      <a class="btn" [href]="whatsapp('WA_MSG_PERSONAL' | translate)" target="_blank" rel="noopener">{{ 'CTA_BUTTON' | translate }}</a>
+      <p class="mail">{{ 'CTA_MAIL' | translate }} <a [href]="'mailto:' + email">{{ email }}</a></p>
     </div>
+  </section>
 
-    <div class="contacts">
-      <a href="https://www.instagram.com/dairiszam/" target="_blank" rel="noopener">
-        <fa-icon [icon]="icons.instagram"></fa-icon>
-        <span>{{'INSTAGRAM' | translate}}</span>
-      </a>
-      <a href="https://www.linkedin.com/in/dairis-zambrano-4232803b/" target="_blank" rel="noopener">
-        <fa-icon [icon]="icons.linkedin"></fa-icon>
-        <span>{{'LINKEDIN' | translate}}</span>
-      </a>
-      <a href="https://wa.me/+584122747566" target="_blank" rel="noopener">
-        <fa-icon [icon]="icons.whatsapp"></fa-icon>
-        <span>{{'WHATSAPP' | translate}}</span>
-      </a>
+  <footer>
+    <span>{{ 'FOOTER_CREDENTIALS' | translate }}</span>
+    <div>
+      <a href="https://www.instagram.com/dairiszam/" target="_blank" rel="noopener">{{ 'INSTAGRAM' | translate }}</a>
+      <a href="https://www.linkedin.com/in/dairis-zambrano-4232803b/" target="_blank" rel="noopener">{{ 'LINKEDIN' | translate }}</a>
+      <a [href]="whatsappUrl" target="_blank" rel="noopener">{{ 'WHATSAPP' | translate }}</a>
+      <a [href]="'mailto:' + email">{{ email }}</a>
     </div>
-
-    <!-- <div class="foros-link">
-      <a href="/foros/27052023">{{'RESOURCES_LINK' | translate}}</a>
-    </div> -->
-
-    <footer class="satir-mantra">
-      {{'SATIR_MANTRA' | translate}}
-    </footer>
-
-  </main>
+  </footer>
 </div>

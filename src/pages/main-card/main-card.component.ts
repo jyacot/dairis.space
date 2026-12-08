@@ -1,10 +1,6 @@
 import { Component } from '@angular/core';
-import {
-  faInstagram,
-  faWhatsapp,
-  faLinkedin,
-} from '@fortawesome/free-brands-svg-icons';
-import { faEnvelope } from '@fortawesome/free-regular-svg-icons';
+
+const WHATSAPP_NUMBER = '584122747566';
 
 @Component({
     selector: 'app-main-card',
@@ -13,10 +9,11 @@ import { faEnvelope } from '@fortawesome/free-regular-svg-icons';
     standalone: false
 })
 export class MainCardComponent {
-  icons = {
-    instagram: faInstagram,
-    whatsapp: faWhatsapp,
-    linkedin: faLinkedin,
-    mail: faEnvelope,
-  };
+  readonly email = 'hola@dairis.space';
+  readonly whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}`;
+
+  /** Enlace de WhatsApp con un mensaje ya escrito (traducido). */
+  whatsapp(message: string): string {
+    return `${this.whatsappUrl}?text=${encodeURIComponent(message)}`;
+  }
 }
